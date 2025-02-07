@@ -130,6 +130,7 @@ impl FormatNodeRule<HtmlElement> for FormatHtmlElement {
                         [
                             // If the attribute group breaks, prettier always breaks the children as well.
                             &if_group_breaks(&expanded_children).with_group_id(Some(attr_group_id)),
+
                             // If the attribute group does NOT break, print whatever fits best for the children.
                             &if_group_fits_on_line(&best_fitting![
                                 format_args![flat_children],
