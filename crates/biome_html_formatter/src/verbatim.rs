@@ -256,11 +256,12 @@ pub(crate) struct FormatHtmlVerbatimElementChildren<'a> {
 impl Format<HtmlFormatContext> for FormatHtmlVerbatimElementChildren<'_> {
     fn fmt(&self, f: &mut HtmlFormatter) -> FormatResult<()> {
         let opening = self.node.opening_element()?.r_angle_token()?;
-        let closing = self.node.closing_element()?.l_angle_token()?;
-        let range = TextRange::new(
-            opening.text_trimmed_range().end(),
-            closing.text_trimmed_range().start(),
-        );
+        // The content of an unclosed element ends where the element does.
+        let content_end = match self.node.closing_element() {
+            Some(closing) => closing.l_angle_token()?.text_trimmed_range().start(),
+            None => self.node.syntax().text_trimmed_range().end(),
+        };
+        let range = TextRange::new(opening.text_trimmed_range().end(), content_end);
         let node = self.node.syntax();
         for element in node.descendants_with_tokens(Direction::Next) {
             match element {

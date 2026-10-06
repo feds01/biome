@@ -156,11 +156,11 @@ impl Rule for NoVueDeprecatedSlotScope {
         let inner = without_attribute(&tag, attribute)?;
         let inner = match (element.clone(), inner) {
             (AnyHtmlElement::HtmlElement(element), AnyHtmlTagElement::HtmlOpeningElement(opening)) => {
-                AnyHtmlElement::HtmlElement(make::html_element(
-                    opening,
-                    element.children(),
-                    element.closing_element().ok()?,
-                ))
+                AnyHtmlElement::HtmlElement(
+                    make::html_element(opening, element.children())
+                        .with_closing_element(element.closing_element()?)
+                        .build(),
+                )
             }
             (_, AnyHtmlTagElement::HtmlSelfClosingElement(element)) => {
                 AnyHtmlElement::HtmlSelfClosingElement(element)
@@ -186,7 +186,9 @@ impl Rule for NoVueDeprecatedSlotScope {
             template_tag_name(make::token(T![template])),
             make::token(T![>]),
         );
-        let wrapper = make::html_element(opening, make::html_element_list([inner]), closing);
+        let wrapper = make::html_element(opening, make::html_element_list([inner]))
+            .with_closing_element(closing)
+            .build();
         mutation.replace_node(element, AnyHtmlElement::HtmlElement(wrapper));
 
         Some(HtmlRuleAction::new(

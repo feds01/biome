@@ -31,7 +31,7 @@ HtmlRoot {
                 r_angle_token: missing (required),
             },
             children: HtmlElementList [],
-            closing_element: missing (required),
+            closing_element: missing (optional),
         },
     ],
     eof_token: EOF@4..50 "" [Newline("\n"), Whitespace("  "), Comments("/* block comment\n  cl ...")] [],

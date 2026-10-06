@@ -23,6 +23,33 @@ extra space(s)
 ```
 
 
+# Prettier differences
+
+```diff
+--- Prettier
++++ Biome
+@@ -6,4 +6,4 @@
+ `<`
+ extra space(s)
+ -->
+-<div><span> < </span></div>
++<div><span> <
+```
+
+# Output
+
+```html
+<!-- 
+#7241, 
+reproduction:
+two different element,
+linebreak
+`<`
+extra space(s)
+-->
+<div><span> <
+```
+
 # Errors
 ```
 broken-html.html:13:1 parse ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -50,9 +77,4 @@ broken-html.html:14:1 parse ━━━━━━━━━━━━━━━━━�
        │ 
   
 
-```
-
-# Error
-```text
-format: Can't format code because it contains syntax errors
 ```

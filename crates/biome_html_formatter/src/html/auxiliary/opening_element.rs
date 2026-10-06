@@ -78,7 +78,7 @@ impl FormatNodeRule<HtmlOpeningElement> for FormatHtmlOpeningElement {
         // This handles: <div>\n  <!-- comment -->\n</div>
         let has_source_newline = node
             .parent::<HtmlElement>()
-            .and_then(|el| el.closing_element().ok())
+            .and_then(|el| el.closing_element())
             .and_then(|c| c.l_angle_token().ok())
             .is_some_and(|tok| tok.has_leading_whitespace_or_newline());
 

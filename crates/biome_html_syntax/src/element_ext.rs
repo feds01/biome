@@ -154,7 +154,7 @@ impl AnyHtmlElement {
     /// Self-closing elements like `<img />` don't have a separate closing tag to borrow from.
     pub fn closing_r_angle_token(&self) -> Option<HtmlSyntaxToken> {
         match self {
-            Self::HtmlElement(el) => el.closing_element().ok()?.r_angle_token().ok(),
+            Self::HtmlElement(el) => el.closing_element()?.r_angle_token().ok(),
             // Self-closing elements don't have a closing tag to borrow from
             _ => None,
         }

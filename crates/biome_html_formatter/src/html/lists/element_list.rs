@@ -407,7 +407,7 @@ impl FormatHtmlElementList {
                         .and_then(|p| p.opening_element().ok())
                         .and_then(|opening| opening.r_angle_token().ok()),
                     element
-                        .and_then(|p| p.closing_element().ok())
+                        .and_then(|p| p.closing_element())
                         .and_then(|closing| closing.l_angle_token().ok()),
                 )
             }

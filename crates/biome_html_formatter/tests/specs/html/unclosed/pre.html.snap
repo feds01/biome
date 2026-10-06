@@ -1,0 +1,35 @@
+---
+source: crates/biome_formatter_test/src/snapshot_builder.rs
+info: unclosed/pre.html
+---
+
+# Input
+
+```html
+<div>
+<pre>
+  a
+    b <b>c</b>
+
+  d
+
+```
+
+
+# Formatted
+
+```html
+<div>
+	<pre>
+  a
+    b <b>c</b>
+
+  d
+
+```
+
+
+
+## Unimplemented nodes/tokens
+
+"\n  a\n    b <b>c</b>\n\n  d\n" => 12..37

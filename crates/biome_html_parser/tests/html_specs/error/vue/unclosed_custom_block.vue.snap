@@ -92,7 +92,7 @@ HtmlRoot {
                     },
                 },
             ],
-            closing_element: missing (required),
+            closing_element: missing (optional),
         },
     ],
     eof_token: EOF@139..140 "" [Newline("\n")] [],

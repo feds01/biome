@@ -63,7 +63,6 @@ impl Tag {
                 let start_tag = opening.syntax().text_trimmed_range();
                 let content_end = element
                     .closing_element()
-                    .ok()
                     .map_or(element.syntax().text_trimmed_range().end(), |closing| {
                         closing.syntax().text_trimmed_range().start()
                     });

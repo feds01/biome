@@ -201,7 +201,7 @@ fn replaces_content(directive: &VueDirective, additional_directives: &[Box<str>]
 
 /// Returns the `<` token of the closing tag of `element`.
 fn closing_l_angle(element: &HtmlElement) -> Option<HtmlSyntaxToken> {
-    element.closing_element().ok()?.l_angle_token().ok()
+    element.closing_element()?.l_angle_token().ok()
 }
 
 /// Returns `true` if the trivia after the `>` of the opening tag or before the

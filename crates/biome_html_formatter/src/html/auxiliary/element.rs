@@ -151,7 +151,6 @@ impl FormatHtmlElement {
             closing_element,
         } = node.as_fields();
 
-        let closing_element = closing_element?;
         let opening_element = opening_element?;
         let tag_name = opening_element.name()?;
         let css_display = get_css_display_from_tag(&tag_name);
@@ -209,8 +208,9 @@ impl FormatHtmlElement {
             .last_token()
             .is_some_and(|tok| tok.has_trailing_whitespace())
             || closing_element
-                .l_angle_token()
-                .is_ok_and(|tok| tok.has_leading_whitespace_or_newline());
+                .as_ref()
+                .and_then(|e| e.l_angle_token().ok())
+                .is_some_and(|tok| tok.has_leading_whitespace_or_newline());
 
         // Check if there is a newline between the opening tag and the first child.
         // This is distinct from `content_has_leading_whitespace` which also matches spaces.
@@ -284,7 +284,7 @@ impl FormatHtmlElement {
             None
         };
         let borrowed_closing_tag = if should_borrow_closing_tag {
-            Some(closing_element.clone())
+            closing_element.clone()
         } else {
             None
         };
@@ -333,15 +333,19 @@ impl FormatHtmlElement {
                 })
                 .fmt(&children, f)?;
         }
-        FormatNodeRule::fmt(
-            &FormatHtmlClosingElement::default().with_options(FormatHtmlClosingElementOptions {
-                tag_borrowed: should_borrow_closing_tag,
-                verbatim_children: should_be_verbatim && !should_format_embedded_nodes,
-                r_angle_borrowed: self.closing_r_angle_borrowed,
-            }),
-            &closing_element,
-            f,
-        )?;
+        if let Some(closing_element) = closing_element {
+            FormatNodeRule::fmt(
+                &FormatHtmlClosingElement::default().with_options(
+                    FormatHtmlClosingElementOptions {
+                        tag_borrowed: should_borrow_closing_tag,
+                        verbatim_children: should_be_verbatim && !should_format_embedded_nodes,
+                        r_angle_borrowed: self.closing_r_angle_borrowed,
+                    },
+                ),
+                &closing_element,
+                f,
+            )?;
+        }
 
         Ok(())
     }
