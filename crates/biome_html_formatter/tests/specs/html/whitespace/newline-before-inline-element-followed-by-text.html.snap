@@ -1,0 +1,45 @@
+---
+source: crates/biome_formatter_test/src/snapshot_builder.rs
+info: whitespace/newline-before-inline-element-followed-by-text.html
+---
+
+# Input
+
+```html
+<div>
+  <p>You’re seeing the help section of this page because you have <code>DEBUG =
+  True</code> in your Django settings file. Change that to <code>False</code>,
+  and only the initial error message will be displayed.</p>
+</div>
+
+<div>
+  <p>
+    You’re seeing the help section of this page because you have
+    <code>DEBUG = True</code> in your Django settings file. Change that to
+    <code>False</code>, and only the initial error message will be displayed.
+  </p>
+</div>
+
+```
+
+
+# Formatted
+
+```html
+<div>
+	<p>
+		You’re seeing the help section of this page because you have
+		<code>DEBUG = True</code> in your Django settings file. Change that to
+		<code>False</code>, and only the initial error message will be displayed.
+	</p>
+</div>
+
+<div>
+	<p>
+		You’re seeing the help section of this page because you have
+		<code>DEBUG = True</code> in your Django settings file. Change that to
+		<code>False</code>, and only the initial error message will be displayed.
+	</p>
+</div>
+
+```

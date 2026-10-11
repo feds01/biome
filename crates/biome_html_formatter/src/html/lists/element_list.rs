@@ -827,6 +827,20 @@ impl FormatHtmlElementList {
                                 Some(HtmlChild::Whitespace | HtmlChild::Newline)
                             );
 
+                        // An inline element on a line of its own after text, e.g. `<code>` in
+                        // `text\n<code>a</code> more`, starts its line with the newline before it
+                        // rather than with an outer group. The whitespace after it still belongs
+                        // in its inner group, as it does when a space comes before it, or it would
+                        // break with the parent, which formatting a space-separated element then
+                        // a second time would show, since the first time puts a newline before it.
+                        let needs_trailing_line_after_newline = !needs_outer_group
+                            && css_display.is_externally_whitespace_sensitive(f)
+                            && matches!(last, Some(HtmlChild::Newline))
+                            && matches!(
+                                children_iter.peek(),
+                                Some(HtmlChild::Whitespace | HtmlChild::Newline)
+                            );
+
                         // Check if the next child is also an inline element with no whitespace between.
                         // If so, we'll set prev_inline_group_id so the next element can use it for
                         // conditional line breaks.
@@ -1035,6 +1049,18 @@ impl FormatHtmlElementList {
                                 )?;
                                 last_nontext_had_trailing_line = false;
                             }
+                        } else if needs_trailing_line_after_newline {
+                            write!(
+                                f,
+                                [
+                                    group(&format_args![
+                                        &element_format,
+                                        soft_line_break_or_space()
+                                    ])
+                                    .with_group_id(Some(non_text_group_id))
+                                ]
+                            )?;
+                            last_nontext_had_trailing_line = true;
                         } else if force_multiline {
                             // When force_multiline is true, wrap conditional break with element in a group
                             // to match Prettier's pattern: group([ifBreak("", softline), element])
